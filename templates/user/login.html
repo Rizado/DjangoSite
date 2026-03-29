@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}Вход на сайт{% endblock %}
+{% block content %}
+    <h1 class="font-bold text-3xl text-green-700 mt-3 mb-4">Вход на сайт</h1>
+    <p>Введите свои имя пользователя и пароль:</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+    <p><input type="submit" value="Войти"/></p>
+    </form>
+{% endblock %}

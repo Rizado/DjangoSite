@@ -1,0 +1,145 @@
+:root {
+    --cl-theme-primary: #ad1519;
+    --cl-theme-secondary: #fabd00;
+
+    --nav-height: 2.4rem;
+    --nav-bg: var(--cl-theme-primary);
+    --nav-link-color: var(--cl-theme-secondary);
+    --nav-link-hover-color: var(--cl-theme-primary);
+    --nav-link-hover-bg: var(--cl-theme-secondary);
+    --nav-dropdown-bg: var(--cl-theme-primary);
+    --nav-dropdown-color: #ffffff;
+    --nav-dropdown-hover-bg: var(--cl-theme-secondary);
+    --nav-dropdown-hover-color: var(--cl-theme-primary);
+}
+
+/* General */
+
+body {
+    background-color: var(--cl-theme-secondary);
+    font-size: 16px;
+    font-family: Arial, Helvetica, Ubuntu, sans-serif;
+}
+
+/* Predefined tags */
+
+a {
+    font-weight: 600;
+    color: var(--cl-theme-primary);
+    text-decoration: underline dotted 2px;
+    text-underline-offset: 2px;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--cl-theme-primary);
+}
+
+/* Wrappers */
+
+.wrapper-top {
+    background-image: url("../img/valencia.png");
+    background-size: cover;
+    background-position: top center;
+    border-bottom: 4px solid var(--cl-theme-primary);
+}
+
+.wrapper-content {
+
+}
+
+.wrapper-footer {
+    background-color: var(--cl-theme-primary);
+    color: var(--cl-theme-secondary);
+}
+
+/* Navigation */
+
+.link-lang {
+    display: inline-block;
+}
+
+.navbar-toggler {
+    padding: 0.25rem;
+    background-color: var(--cl-theme-secondary);
+    border: 2px solid var(--cl-theme-primary);
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.navbar-toggler-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: var(--cl-theme-secondary);
+}
+
+.navbar-collapse {
+    background-color: var(--nav-bg);
+}
+
+.navbar-expand-lg .navbar-nav .nav-link, .navbar-expand-lg .navbar-nav .nav-link:visited {
+    color: var(--nav-link-color);
+    padding: 0 1rem;
+    line-height: 2.4rem;
+    transition-duration: 1s;
+}
+
+.navbar-expand-lg .navbar-nav .nav-link:hover {
+    color: var(--nav-dropdown-hover-color);
+    background-color: var(--nav-link-hover-bg);
+    transition-duration: 1s;
+}
+
+/* Header */
+
+.blog-title {
+    font-size: 3.6rem;
+    font-weight: 700;
+    color: var(--cl-theme-primary);
+    margin: 2rem 0 3rem 2rem;
+}
+
+/* Cards */
+
+.card {
+    background: none;
+    border: none;
+    border-radius: 0;
+}
+
+/* Messages */
+
+.message {
+    display: block;
+    margin: 0 1rem 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.message-success {
+    background-color: #99FF99;
+    color: #006600;
+}
+
+.message-info {
+    background-color: #99ccff;
+    color: #003566;
+}
+
+.message-warning {
+    background-color: #ffff99;
+    color: #666600;
+}
+
+.message-error {
+    background-color: #ff9999;
+    color: #660000;
+}
+

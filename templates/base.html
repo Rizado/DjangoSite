@@ -1,0 +1,111 @@
+{% load django_bootstrap5 %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>{% block title %}Django Blog{% endblock %}</title>
+    {% bootstrap_css %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="wrapper-top">
+    <div class="container">
+        <div class="row text-white fw-semibold mb-3">
+            <div class="col-12 col-lg-2 text-start">
+                <a href="#"><img src="{% static "icons/lang_ru.png" %}" width="24" height="24" alt="Русский язык" class="lang-icon"></a>
+                <a href="#"><img src="{% static "icons/lang_es.png" %}" width="24" height="24" alt="Idioma español" class="lang-icon"></a>
+                <a href="#"><img src="{% static "icons/lang_en.png" %}" width="24" height="24" alt="English language" class="lang-icon"></a>
+            </div>
+            <div class="col-12 col-lg-8 text-start text-lg-center"><a href="#" class="link-header">VK</a> | <a href="#" class="link-header">Facebook</a> | <a href="#" class="link-header">Telegram</a>
+                | <a href="#" class="link-header">WhatsApp</a></div>
+            <div class="col-12 col-lg-2 text-start text-lg-end">
+                {% if user.is_authenticated %}
+                    {{ user.username }} | <a href="{% url 'user:logout_user' %}" class="link-header">Logout</a>
+                {% else %}
+                    <a href="{% url 'user:register_user' %}" class="link-header">Register</a> | <a href="{% url 'user:login_user' %}" class="link-header">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 mx-auto fw-semibold">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/cats/">Категории</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/tags/">Метки</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/search/">Поиск</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about/">Обо мне</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contacts/">Контакты</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <p class="blog-title">Django Blog</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="wrapper-content pt-4">
+    <div class="container">
+        {% if messages %}
+            <div class="row">
+                <div class="col">
+                    {% for message in messages %}
+                        <div class="message message-{{ message.tags }}">{{ message|safe }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="row">
+            <main class="col-12 col-lg-9">
+                {% block content %}
+                {% endblock %}
+            </main>
+            <aside class="col-12 col-lg-3">
+                {% block sidebar %}
+                {% endblock %}
+            </aside>
+        </div>
+    </div>
+</div>
+<div class="wrapper-footer py-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-4 fw-semibold">
+                &copy; 2026 Django Blog
+            </div>
+            <div class="col-12 col-md-8 fw-semibold">
+                <a href="#">+7 000 1234567</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% bootstrap_javascript %}
+</body>
+</html>
