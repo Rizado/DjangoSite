@@ -1,0 +1,20 @@
+{% extends 'admin/base_site.html' %}
+
+{% block content %}
+<h2>Настройки сайта</h2>
+<div class="row">
+    {% for section in sections %}
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ section.section_name }}</h5>
+                <p class="card-text">{{ section.settings.count }} настроек</p>
+                <a href="{% url 'settings:edit_section' section.section_slug %}" class="btn btn-primary">
+                    Редактировать
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
